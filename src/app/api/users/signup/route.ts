@@ -36,7 +36,8 @@ export async function POST(req: Request) {
       walletAddress: crypto.randomUUID(),
       balances:[],
       portfolioHistory:[],
-      createdAt: new Date().toISOString(),
+      transactions:[],
+      createdAt: new Date().toISOString()
     },
   );
   const token = generateToken({

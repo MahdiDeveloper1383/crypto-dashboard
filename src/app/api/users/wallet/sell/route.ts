@@ -146,6 +146,21 @@ export async function POST(req: Request) {
     }
 
     const snapshot = createPortfolioSnapshot(updatedUserData, prices);
+    const newtransactions = {
+      id: crypto.randomUUID(),
+      coinId,
+      symbol : existingCoin.symbol,
+      type:"sell" as const,
+      amount,
+      price:coinPrice,
+      total,
+      date: new Date().toISOString(),
+      status:"completed" as const
+    }
+    const transactions = [
+      ...(currentUser.transactions ?? []),
+      newtransactions
+    ]
 
     // 10. Save updated wallet
     const { data: updatedUser } = await axios.patch<IUser>(
@@ -154,6 +169,7 @@ export async function POST(req: Request) {
         usdBalance: newUsdBalance,
         balances: updatedBalances,
         portfolioHistory: [...(currentUser.portfolioHistory ?? []), snapshot],
+        transactions
       },
     );
 
@@ -174,6 +190,7 @@ export async function POST(req: Request) {
         usdBalance: updatedUser.usdBalance,
         balances: updatedUser.balances,
         portfolioHistory: updatedUser.portfolioHistory,
+        transactions: updatedUser.transactions
       },
     });
   } catch (error) {

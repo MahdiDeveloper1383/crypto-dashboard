@@ -124,12 +124,29 @@ export async function POST(req: Request) {
       prices[item.coinId] = item.price;
     }
     const snapshot = createPortfolioSnapshot(updatedUserData, prices);
+
+    const newtransactions = {
+      id: crypto.randomUUID(),
+      coinId,
+      symbol,
+      type:"buy" as const,
+      amount:quantity,
+      price:coinPrice,
+      total:usdAmount,
+      date: new Date().toISOString(),
+      status:"completed" as const
+    }
+    const transactions = [
+      ...(currentUser.transactions ?? []),
+      newtransactions
+    ]
     const { data: updatedUser } = await axios.patch<IUser>(
       `${process.env.NEXT_PUBLIC_API_URL}/users/${currentUser.id}`,
       {
         usdBalance: newUsdBalance,
         balances,
         portfolioHistory: [...(currentUser.portfolioHistory ?? []), snapshot],
+        transactions
       },
     );
 
@@ -147,6 +164,7 @@ export async function POST(req: Request) {
         usdBalance: updatedUser.usdBalance,
         balances: updatedUser.balances,
         portfolioHistory: updatedUser.portfolioHistory,
+        transactions: updatedUser.transactions
       },
     });
   } catch (error) {
