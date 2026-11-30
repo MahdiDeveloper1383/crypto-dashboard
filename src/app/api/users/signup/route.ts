@@ -35,6 +35,7 @@ export async function POST(req: Request) {
       usdBalance: 1000,
       walletAddress: crypto.randomUUID(),
       balances:[],
+      portfolioHistory:[],
       createdAt: new Date().toISOString(),
     },
   );

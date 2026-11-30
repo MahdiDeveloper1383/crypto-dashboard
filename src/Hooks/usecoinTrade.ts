@@ -1,8 +1,13 @@
-import { ICoin } from "@/Interfaces/crypto/coin";
+import { WalletCoin } from "@/Interfaces/crypto/wallet";
 import { IUser } from "@/Interfaces/users/users";
 import { useState } from "react";
-
-export function useCoinTrade({ coin, coinPrice, user, setUser }: any) {
+interface UseCoinTradeProps {
+  coin: WalletCoin;
+  coinPrice: number;
+  user: IUser | null;
+  setUser: React.Dispatch<React.SetStateAction<IUser | null>>;
+}
+export function useCoinTrade({ coin, coinPrice, user, setUser }: UseCoinTradeProps) {
   const [buyAmount, setBuyAmount] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [buyerror, setBuyError] = useState("");
@@ -16,14 +21,14 @@ export function useCoinTrade({ coin, coinPrice, user, setUser }: any) {
   const amountToSell = Number(sellAmount);
 
   const userCoin = user?.balances?.find(
-    (item: ICoin) => item.id === coin?.coinId,
+    (item) => item.coinId === coin?.id,
   );
 
   const availableCoin = userCoin?.amount ?? 0;
 
   const receivedUSD =
     coinPrice > 0 && amountToSell > 0 ? amountToSell * coinPrice : 0;
-
+  
   async function handleBuy() {
     setBuyError("");
 
@@ -59,7 +64,7 @@ export function useCoinTrade({ coin, coinPrice, user, setUser }: any) {
         throw new Error(data.message || "Purchase failed");
       }
 
-      setUser((prev: IUser) =>
+      setUser((prev: IUser | null) =>
         prev
           ? {
               ...prev,
@@ -126,7 +131,7 @@ export function useCoinTrade({ coin, coinPrice, user, setUser }: any) {
         throw new Error(data.message || "Sale failed");
       }
 
-      setUser((prev: IUser) =>
+      setUser((prev: IUser | null) =>
         prev
           ? {
               ...prev,

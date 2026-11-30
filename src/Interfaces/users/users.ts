@@ -1,32 +1,29 @@
-export interface IUser{
-    id:string;
 
-    firstname:string;
+export interface PortfolioSnapshot {
+    date: string;
+    totalValue: number;
+}
 
-    lastname:string;
+export interface IUser {
+    id: string;
+    firstname: string;
+    lastname: string;
+    username: string;
+    email: string;
+    password: string;
+    role: "user" | "admin";
+    createdAt: string;
+    walletAddress: string;
+    usdBalance: number;
 
-    username:string;
-
-    email:string;
-
-    password:string;
-
-    role:"user"|"admin";
-
-    createdAt:string;
-
-    walletAddress:string;
-
-    usdBalance:number;
-
-    balances:{
-        coinId:string;
-        symbol:string;
-        amount:number;
-        investedUsd:number;
+    balances: {
+        coinId: string;
+        symbol: string;
+        amount: number;
+        investedUsd: number;
     }[];
 
-    watchlist:string[];
+    watchlist: string[];
 
-
+    portfolioHistory: PortfolioSnapshot[];
 }

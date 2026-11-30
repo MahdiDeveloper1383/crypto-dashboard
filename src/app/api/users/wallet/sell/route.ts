@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import axios from "axios";
 import { getCurrentUser } from "@/lib/auth";
 import { IUser } from "@/Interfaces/users/users";
+import { createPortfolioSnapshot } from "@/lib/portfolio";
 
 export async function POST(req: Request) {
   try {
@@ -108,6 +109,43 @@ export async function POST(req: Request) {
 
     // 9. Add selling value to USD balance
     const newUsdBalance = currentUser.usdBalance + total;
+    const updatedUserData: IUser = {
+      ...currentUser,
+      usdBalance: newUsdBalance,
+      balances: updatedBalances,
+    };
+
+    const prices: Record<string, number> = {
+      [coinId]: coinPrice,
+    };
+
+    const otherCoins = updatedBalances.filter((item) => item.coinId !== coinId);
+
+    if (otherCoins.length > 0) {
+      const otherCoinIds = otherCoins.map((item) => item.coinId);
+
+      const { data } = await axios.get(
+        "https://api.coingecko.com/api/v3/simple/price",
+        {
+          params: {
+            ids: otherCoinIds.join(","),
+            vs_currencies: "usd",
+          },
+        },
+      );
+
+      for (const item of otherCoins) {
+        const price = data[item.coinId]?.usd;
+
+        if (typeof price !== "number" || !Number.isFinite(price)) {
+          throw new Error(`Missing price for ${item.coinId}`);
+        }
+
+        prices[item.coinId] = price;
+      }
+    }
+
+    const snapshot = createPortfolioSnapshot(updatedUserData, prices);
 
     // 10. Save updated wallet
     const { data: updatedUser } = await axios.patch<IUser>(
@@ -115,6 +153,7 @@ export async function POST(req: Request) {
       {
         usdBalance: newUsdBalance,
         balances: updatedBalances,
+        portfolioHistory: [...(currentUser.portfolioHistory ?? []), snapshot],
       },
     );
 
@@ -134,6 +173,7 @@ export async function POST(req: Request) {
       wallet: {
         usdBalance: updatedUser.usdBalance,
         balances: updatedUser.balances,
+        portfolioHistory: updatedUser.portfolioHistory,
       },
     });
   } catch (error) {

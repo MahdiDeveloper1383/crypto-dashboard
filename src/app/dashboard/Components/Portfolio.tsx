@@ -1,27 +1,189 @@
-import { useUser } from '@/Hooks/UseUser'
-import React from 'react'
+
+import PortfolioChart from "@/Components/Chart/PortfolioChart";
+import { usePortfolio } from "@/Hooks/UsePortfolio";
+import { useUser } from "@/Hooks/UseUser";
+import { UseMarket } from "@/react-query/UseMarket";
+import React from "react";
 
 export default function Portfolio() {
-  const { user } = useUser()
-  return (
-    <div className='flex flex-col space-y-6 w-full rounded-2xl bg-white min-h-screen shadow-2xl shadow-gray-100'>
-      <div className='rounded-2xl border flex flex-col gap-2 border-gray-200 p-6 sm:p-8'>
-        <div className='flex justify-between items-center'>
-          <div>
-            <h3 className='text-3xl font-bold'>Portfolio</h3>
-            <span className='text-sm text-gray-400'>Track your crypto investments</span>
-          </div>
-        <span className="rounded-xl border bg-green-600 px-3 py-2 text-sm font-medium text-white">
-          Live marke
-          </span>        
-          </div>
-          <div>
-          <h4 className='text-xl font-bold'>Total Portfolio Value</h4>
-          <p>{user?.usdBalance}</p>
-          
-          </div>
-      </div>
-    </div>
-  )
-}
+  const { user } = useUser();
+  const { data: market } = UseMarket("usd");
 
+  const prices = Object.fromEntries(
+    (market ?? []).map((coin) => [coin.id, coin.current_price]),
+  );
+
+  const {
+    totalPortfolioValue,
+    totalInvested,
+    totalProfitLoss,
+    totalProfitLossPercentage,
+  } = usePortfolio({
+    balances: user?.balances ?? [],
+    prices,
+  });
+
+  return (
+    <div className="w-full min-h-screen rounded-2xl bg-white shadow-sm border border-gray-100">
+
+      {/* Header */}
+      <div className="p-5 sm:p-8 space-y-6">
+
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h3 className="text-2xl sm:text-3xl font-bold text-gray-900">
+              Portfolio
+            </h3>
+            <p className="text-sm text-gray-500 mt-1">
+              Track your crypto investments
+            </p>
+          </div>
+
+          <span className="w-fit rounded-full bg-green-50 text-green-600 border border-green-100 px-4 py-2 text-sm font-medium">
+            Live Market
+          </span>
+        </div>
+
+        {/* Total Value */}
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-gray-500">
+            Total Portfolio Value
+          </p>
+
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
+            ${totalPortfolioValue.toLocaleString("en-US", {
+              maximumFractionDigits: 2,
+            })}
+          </h2>
+
+          <span
+            className={`inline-flex items-center text-sm font-medium ${
+              totalProfitLoss > 0
+                ? "text-green-600"
+                : totalProfitLoss < 0
+                  ? "text-red-600"
+                  : "text-gray-500"
+            }`}
+          >
+            {totalProfitLoss > 0 ? "+" : ""}
+            ${totalProfitLoss.toFixed(2)}
+            {" "}({totalProfitLossPercentage.toFixed(2)}%)
+            <span className="ml-1 text-gray-400 font-normal">
+              Unrealized P/L
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <hr className="border-gray-100" />
+
+      {/* Portfolio Statistics */}
+      <div className="grid grid-cols-2 gap-4 p-5 sm:p-8">
+
+        <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+          <p className="text-sm text-gray-500 mb-2">
+            Invested
+          </p>
+          <h4 className="text-xl font-bold text-gray-900">
+            ${totalInvested.toFixed(2)}
+          </h4>
+        </div>
+
+        <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
+          <p className="text-sm text-gray-500 mb-2">
+            Available USD
+          </p>
+          <h4 className="text-xl font-bold text-gray-900">
+            ${(user?.usdBalance ?? 0).toFixed(2)}
+          </h4>
+        </div>
+
+      </div>
+
+      <hr className="border-gray-100" />
+
+      {/* Portfolio Chart */}
+      <section className="p-5 sm:p-8 space-y-5">
+        <div>
+          <h4 className="text-xl font-bold text-gray-900">
+            Portfolio Performance
+          </h4>
+          <p className="text-sm text-gray-500 mt-1">
+            Track the value of your crypto holdings over time
+          </p>
+        </div>
+
+        <div className="w-full min-h-[280px] sm:min-h-[350px]">
+          <PortfolioChart history={user?.portfolioHistory ?? []} />
+        </div>
+      </section>
+
+      <hr className="border-gray-100" />
+
+      {/* Assets */}
+      <section className="p-5 sm:p-8 space-y-5">
+
+        <div className="flex items-center justify-between">
+          <div>
+            <h4 className="text-xl font-bold text-gray-900">
+              Your Assets
+            </h4>
+            <p className="text-sm text-gray-500 mt-1">
+              Your current crypto holdings
+            </p>
+          </div>
+
+          <span className="rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-600">
+            {user?.balances?.length ?? 0} Assets
+          </span>
+        </div>
+
+        <div className="flex flex-col divide-y divide-gray-100">
+
+          {user?.balances?.length ? (
+            user.balances.map((coin, index) => (
+              <div
+                key={coin.coinId}
+                className="flex items-center justify-between py-4 gap-3"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 shrink-0 rounded-xl bg-gray-100 flex items-center justify-center text-sm font-semibold text-gray-600">
+                    {index + 1}
+                  </div>
+
+                  <div className="min-w-0">
+                    <h5 className="font-semibold text-gray-900 capitalize">
+                      {coin.coinId}
+                    </h5>
+                    <p className="text-xs text-gray-500 uppercase">
+                      {coin.symbol}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="text-right shrink-0">
+                  <p className="font-semibold text-gray-900">
+                    {coin.amount.toLocaleString("en-US", {
+                      maximumFractionDigits: 8,
+                    })}
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    {coin.symbol.toUpperCase()}
+                  </p>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="py-10 text-center">
+              <p className="text-gray-500 text-sm">
+                You don't have any crypto assets yet.
+              </p>
+            </div>
+          )}
+
+        </div>
+      </section>
+
+    </div>
+  );
+}
