@@ -70,6 +70,8 @@ export function useCoinTrade({ coin, coinPrice, user, setUser }: UseCoinTradePro
               ...prev,
               usdBalance: data.wallet.usdBalance ?? prev.usdBalance,
               balances: data.wallet.balances,
+              portfolioHistory:data.wallet.portfolioHistory,
+              transactions: data.wallet.transactions
             }
           : prev,
       );
@@ -137,6 +139,8 @@ export function useCoinTrade({ coin, coinPrice, user, setUser }: UseCoinTradePro
               ...prev,
               usdBalance: data.wallet.usdBalance ?? prev.usdBalance,
               balances: data.wallet.balances,
+              portfolioHistory:data.wallet.portfolioHistory,
+              transactions: data.wallet.transactions
             }
           : prev,
       );
