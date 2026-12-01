@@ -20,18 +20,37 @@ export default function Home() {
       <TopCoins/>
       <Chart_section/>
       <TopTrends/>
-      <div className="flex flex-col gap-8 mt-28">
-        <h4 className="text-center text-6xl font-bold text-gray-600 text-shadow-2xs shadow-white">News</h4>
-      <div className="grid grid-cols-4 gap-3 p-5">
-        {News?.map((n)=>(
-          <News_Card key={n.article_id} News={n}/>
-        ))}
-        <Link href={'/news'} className="text-4xl cursor-pointer font-serif text-gray-700">
-        Cilck for more News......
-      </Link>
-      </div>
-    
-      </div>
+     
+<div className="w-full min-w-0 flex flex-col gap-6 sm:gap-8 mt-12 sm:mt-20 lg:mt-28 px-3 sm:px-5 lg:px-8">
+
+  {/* Section Title */}
+  <h4 className="text-center text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-600 dark:text-gray-200">
+    News
+  </h4>
+
+  {/* News Grid */}
+  <div className="w-full max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+
+    {News?.map((n) => (
+      <News_Card key={n.article_id} News={n} />
+    ))}
+
+  </div>
+
+  {/* More News Link */}
+  <div className="flex justify-center mt-2 sm:mt-4">
+
+    <Link
+      href="/news"
+      className="text-lg sm:text-xl lg:text-2xl font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors text-center"
+    >
+      Click for more News →
+    </Link>
+
+  </div>
+
+</div>
+
       <Footer/>
     </React.Fragment>
   );

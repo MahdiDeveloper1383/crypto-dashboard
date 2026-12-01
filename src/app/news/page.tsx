@@ -29,8 +29,8 @@ export default function News() {
   return (
     <React.Fragment>
       <Header />
-      <div className="mt-12 w-full sm:max-w-[1500px] min-w-[600px] ml-[30px]  sm:mx-auto flex flex-col items-center justify-center gap-8 min-h-[300px] shadow-2xl rounded-2xl px-4">
-        <h4 className="mt-5 text-4xl sm:text-5xl font-bold text-center">
+<div className="w-full min-w-0 flex flex-col gap-6 sm:gap-8 mt-12 sm:mt-20 lg:mt-28 px-3 sm:px-5 lg:px-8">
+          <h4 className="mt-5 text-4xl sm:text-5xl font-bold text-center">
           Top News
         </h4>
 
