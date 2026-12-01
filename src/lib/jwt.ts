@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken'
 const JWT_SECRET = process.env.JWT_SECRET
 
 const secret = JWT_SECRET
-export function generateToken(payload:Object){
+export function generateToken(payload:object){
     if (!secret) {
         throw new Error('JWT secret not set in NEXTAUTH_SECRET')
     }

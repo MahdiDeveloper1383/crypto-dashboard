@@ -33,11 +33,11 @@ export default function Contact_US() {
               Get In <span className="text-cyan-500">Touch</span>
             </h2>
             <p className="text-base md:text-xl mt-2 p-3 font-serif text-white">
-              Hi! I'm Mehdi Mohammadzadeh, 21 years old, a passionate front-end
+              Hi! I&apos;m Mehdi Mohammadzadeh, 21 years old, a passionate front-end
               developer. I work mainly with Angular, React, and Next.js, and I
               also have some experience with PHP. I love building interactive
               and user-friendly web applications and continuously improving my
-              skills.I'm currently looking for front-end opportunities where I
+              skills.I&apos;m currently looking for front-end opportunities where I
               can contribute, learn, and grow. Feel free to reach out if you
               want to collaborate or just say hi
             </p>

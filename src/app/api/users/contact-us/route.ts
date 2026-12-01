@@ -1,8 +1,17 @@
+
 import nodemailer from "nodemailer";
 
-export async function POST(req: { json: () => PromiseLike<{ firstname: string; lastname:string; gmail: string; message: string; }> | {firstname:string; lastname: string; gmail: string; message: string; }; }) {
+interface ContactFormData {
+  firstname: string;
+  lastname: string;
+  gmail: string;
+  message: string;
+}
+
+export async function POST(req: Request) {
   try {
-    const {firstname,lastname, gmail, message } = await req.json();
+    const { firstname, lastname, gmail, message }: ContactFormData =
+      await req.json();
 
     const transporter = nodemailer.createTransport({
       service: "gmail",
@@ -13,9 +22,10 @@ export async function POST(req: { json: () => PromiseLike<{ firstname: string; l
     });
 
     const mailOptions = {
-      from: gmail,
+      from: process.env.MAIL_USER,
       to: process.env.MAIL_USER,
-      subject: `A New meessage from ${firstname + " "+ lastname}`,
+      replyTo: gmail,
+      subject: `A New message from ${firstname} ${lastname}`,
       text: message,
     };
 
@@ -24,6 +34,10 @@ export async function POST(req: { json: () => PromiseLike<{ firstname: string; l
     return Response.json({ success: true });
   } catch (error) {
     console.log(error);
-    return Response.json({ success: false, error }, { status: 500 });
+
+    return Response.json(
+      { success: false, message: "Failed to send email" },
+      { status: 500 }
+    );
   }
 }

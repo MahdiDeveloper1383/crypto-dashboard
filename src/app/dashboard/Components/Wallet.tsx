@@ -2,6 +2,7 @@ import CoinTrade from "@/Components/Trade/CoinTrade";
 import { useUser } from "@/Hooks/UseUser";
 import { UseMarket } from "@/react-query/UseMarket";
 import { ArrowDownLeft, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 import React, { useState } from "react";
 const ITEMS_PER_PAGE = 5
 
@@ -192,7 +193,7 @@ export default function Wallet() {
 
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <img
+                        <Image
                           src={coin.image}
                           alt={coin.name}
                           className="w-8 h-8"
@@ -283,7 +284,7 @@ export default function Wallet() {
           </div>
         ) : (
           <p className="mt-4 text-gray-500">
-            You don't have any crypto assets yet.
+            You don&apos;t have any crypto assets yet.
           </p>
         )}
       </div>

@@ -3,6 +3,7 @@ import Footer from '@/Components/layout/Footer'
 import Header from '@/Components/layout/Header'
 import { INews } from '@/Interfaces/crypto/news'
 import  UseNews  from '@/react-query/UseNews'
+import Image from 'next/image'
 import React, { useEffect, useState } from 'react'
 
 export default function News_details({params}:{params:Promise<{id:string}>}) {
@@ -12,7 +13,7 @@ export default function News_details({params}:{params:Promise<{id:string}>}) {
     useEffect(()=>{
         const selectedNews = news?.find((n)=>n.article_id.toString()=== id)
         setnews(selectedNews)
-    },[news])
+    },[news,id])
   return (
     <React.Fragment>
    <Header/>
@@ -24,7 +25,7 @@ export default function News_details({params}:{params:Promise<{id:string}>}) {
         </p>
       </div>
       {News?.image_url && (
-        <img
+        <Image
           src={News.image_url}
           alt={News?.title}
           className="w-full max-h-96 object-cover rounded-lg"

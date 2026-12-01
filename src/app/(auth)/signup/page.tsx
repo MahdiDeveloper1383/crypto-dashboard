@@ -14,7 +14,7 @@ type Signupform={
   password:string,
   repassword:string
 }
-export default function page() {
+export default function Page() {
   const {setUser} = useUser()
   const router = useRouter()
   const [isloading,setIsloading] = useState(false)

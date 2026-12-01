@@ -9,7 +9,7 @@ type LoginForm = {
   identifier: string;
   password: string;
 };
-export default function page() {
+export default function Page() {
   const {setUser} = useUser()
   const [error,setError] = useState<string>()
   const router = useRouter()

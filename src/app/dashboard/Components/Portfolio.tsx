@@ -177,7 +177,7 @@ export default function Portfolio() {
           ) : (
             <div className="py-10 text-center">
               <p className="text-gray-500 text-sm">
-                You don't have any crypto assets yet.
+                You don&apos;t have any crypto assets yet.
               </p>
             </div>
           )}
