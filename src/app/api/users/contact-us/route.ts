@@ -1,5 +1,6 @@
 
 import nodemailer from "nodemailer";
+import { NextResponse } from "next/server";
 
 interface ContactFormData {
   firstname: string;
@@ -13,29 +14,34 @@ export async function POST(req: Request) {
     const { firstname, lastname, gmail, message }: ContactFormData =
       await req.json();
 
+    const user = process.env.MAIL_USER;
+    const pass = process.env.MAIL_PASS;
+
+    if (!user || !pass) {
+      throw new Error("MAIL_USER or MAIL_PASS is missing");
+    }
+
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
-        user: process.env.MAIL_USER,
-        pass: process.env.MAIL_PASS,
+        user,
+        pass,
       },
     });
 
-    const mailOptions = {
-      from: process.env.MAIL_USER,
-      to: process.env.MAIL_USER,
+    await transporter.sendMail({
+      from: user,
+      to: user,
       replyTo: gmail,
-      subject: `A New message from ${firstname} ${lastname}`,
+      subject: `New message from ${firstname} ${lastname}`,
       text: message,
-    };
+    });
 
-    await transporter.sendMail(mailOptions);
-
-    return Response.json({ success: true });
+    return NextResponse.json({ success: true });
   } catch (error) {
-    console.log(error);
+    console.error("CONTACT API ERROR:", error);
 
-    return Response.json(
+    return NextResponse.json(
       { success: false, message: "Failed to send email" },
       { status: 500 }
     );
