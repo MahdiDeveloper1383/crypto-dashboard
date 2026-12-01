@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 const ALLOWED_CURRENCIES = ["usd", "eur", "gbp", "jpy"];
 const CG_API_KEY = "CG-3zw8oqXXv22GGR749vbqDrh4";
 
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(req: NextRequest,   { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
     if (!id) {
