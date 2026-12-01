@@ -26,6 +26,8 @@ export default function News_details({params}:{params:Promise<{id:string}>}) {
       </div>
       {News?.image_url && (
         <Image
+        width={100}
+        height={100}
           src={News.image_url}
           alt={News?.title}
           className="w-full max-h-96 object-cover rounded-lg"

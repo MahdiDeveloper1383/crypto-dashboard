@@ -196,6 +196,8 @@ export default function Wallet() {
                         <Image
                           src={coin.image}
                           alt={coin.name}
+                          width={100}
+                          height={100}
                           className="w-8 h-8"
                         />
                         <div>
