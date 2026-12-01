@@ -1,7 +1,7 @@
 import { useUser } from "@/Hooks/UseUser";
-import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
-import React from "react";
-
+import { ArrowDownLeft, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useState } from "react";
+const ITEMS_PER_PAGE = 5
 export default function Transactions() {
   const { user } = useUser();
   const transactions = user?.transactions ?? [];
@@ -11,7 +11,25 @@ export default function Transactions() {
   const sold = transactions
     .filter((tx) => tx.type === "sell")
     .reduce((total, tx) => total + tx.total, 0);
+  const [filter, setfilter] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
+  const handleFilterChange = (value: string) => {
+  setfilter(value);
+  setCurrentPage(1);
+};
+  const filteredtransaction = transactions.filter(
+    (transaction) => filter === "" || transaction.type === filter,
+  );
+  const totalPages = Math.ceil(filteredtransaction.length / ITEMS_PER_PAGE);
 
+  const safePage = Math.min(currentPage, Math.max(totalPages, 1));
+
+  const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+
+  const currenttransactions = filteredtransaction.slice(
+    startIndex,
+    startIndex + ITEMS_PER_PAGE,
+  );
   return (
     <div className="w-full min-h-screen rounded-2xl bg-white shadow-sm border border-gray-100">
       <div className="w-full flex flex-col p-5 gap-6">
@@ -34,7 +52,7 @@ export default function Transactions() {
           <div className="flex flex-col gap-1">
             <p className="text-xl font-medium">Total transactions</p>
             <span className="text-xl font-bold">
-              {user?.transactions.length}
+              {transactions.length}
             </span>
           </div>
           <div className="flex flex-col gap-1">
@@ -65,18 +83,35 @@ export default function Transactions() {
           Transaction History
         </h3>
         <div className="flex flex-row gap-2">
-          <button className="shrink-0 rounded-full w-fit px-4 py-0.5 border border-green-100 text-sm cursor-pointer bg-gray-100 p-2">
+          <button
+            onClick={() => handleFilterChange("")}
+            className={`rounded-full px-4 py-2 text-sm border  border-green-100 ${
+              filter === "" ? "bg-gray-200" : "bg-gray-300"
+            }`}
+          >
             All
           </button>
-          <button className="shrink-0 rounded-full w-fit px-4 py-0.5 border border-green-100 text-sm cursor-pointer bg-green-200 p-2">
+
+          <button
+            onClick={() => handleFilterChange("buy")}
+            className={`rounded-full px-4 py-2 text-sm border border-green-100  ${
+              filter === "buy" ? "bg-green-200 text-green-700" : "bg-green-400"
+            }`}
+          >
             Buy
           </button>
-          <button className="shrink-0 rounded-full w-fit px-4 py-0.5 border border-green-100 text-sm cursor-pointer bg-red-400 p-2">
+
+          <button
+            onClick={() => handleFilterChange("sell")}
+            className={`rounded-full px-4 py-2 text-sm border border-green-100 ${
+              filter === "sell" ? "bg-red-200 text-red-700" : "bg-red-400"
+            }`}
+          >
             Sell
           </button>
         </div>
         <div className="flex flex-col divide-y divide-gray-100">
-          {transactions.map((transaction) => (
+          {currenttransactions.map((transaction) => (
             <div
               key={transaction.id}
               className="flex items-center justify-between py-4 gap-3"
@@ -111,10 +146,42 @@ export default function Transactions() {
                     month: "2-digit",
                     day: "2-digit",
                   })}
-                </p>{" "}
+                </p>
               </div>
             </div>
           ))}
+            <div className="flex flex-col gap-3 border-t border-gray-200 px-6 py-4 sm:flex-row sm:items-center sm:justify-between dark:border-gray-800">
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                Showing {startIndex + 1}–{startIndex + currenttransactions.length} of{" "}
+                {filteredtransaction.length}
+              </p>
+
+              <div className="flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  disabled={safePage <= 1}
+                  onClick={() => setCurrentPage((page) => page - 1)}
+                  className="flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+                >
+                  <ChevronLeft size={16} />
+                  Previous
+                </button>
+
+                <span className="px-2 text-sm text-gray-600 dark:text-gray-300">
+                  {safePage} / {Math.max(totalPages, 1)}
+                </span>
+
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => setCurrentPage((page) => page + 1)}
+                  className="flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+                >
+                  Next
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+            </div>
         </div>
       </div>
     </div>
