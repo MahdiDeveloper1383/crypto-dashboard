@@ -1,15 +1,17 @@
 import CoinTrade from "@/Components/Trade/CoinTrade";
 import { useUser } from "@/Hooks/UseUser";
 import { UseMarket } from "@/react-query/UseMarket";
-import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import React, { useState } from "react";
+const ITEMS_PER_PAGE = 5
 
 export default function Wallet() {
   const { user, setUser } = useUser();
   const { data: markets, isLoading } = UseMarket("usd");
   const [WithdrawOpenModal, setWithdrawOpenModal] = useState(false);
   const [DepositOpenModal, setDepositOpenModal] = useState(false);
-
+      const [currentPage, setCurrentPage] = useState(1);
+  
   const [withdraw, setwithdraw] = useState<number>(0);
   const [deposit, setdeposit] = useState<number>(0);
 
@@ -19,7 +21,18 @@ export default function Wallet() {
 
       return marketCoin ? { ...marketCoin, amount: balance.amount } : null;
     })
-    .filter((coin) => coin !== null);
+    .filter((coin) => coin !== null) ?? [];
+   
+  const totalPages = Math.ceil(userAssets?.length / ITEMS_PER_PAGE);
+
+  const safePage = Math.min(currentPage, Math.max(totalPages, 1));
+
+  const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+
+  const currentAssets = userAssets?.slice(
+    startIndex,
+    startIndex + ITEMS_PER_PAGE,
+  );
   async function handleWithdraw() {
     if (!withdraw || withdraw <= 0) {
       console.error("Invalid withdraw amount");
@@ -154,7 +167,7 @@ export default function Wallet() {
         {isLoading ? (
           <p className="mt-4">Loading assets...</p>
         ) : userAssets?.length ? (
-          <div className="mt-4 overflow-x-auto">
+          <div className="mt-4 overflow-x-auto flex flex-col gap-6">
             <table className="w-full">
               <thead className="w-full bg-gradient-to-r from-blue-600 to-blue-400 text-white text-sm ">
                 <tr>
@@ -223,7 +236,7 @@ export default function Wallet() {
                         )}
                       </p>
                     </td>
-                    <td className="w-full flex justify-end gap-4 mt-6">
+                    <td className="w-full flex justify-center items-center gap-4 ">
                       <CoinTrade
                         coin={coin}
                         coinPrice={coin.current_price}
@@ -235,6 +248,38 @@ export default function Wallet() {
                 ))}
               </tbody>
             </table>
+              <div className="flex flex-col gap-3 border-t border-gray-200 px-6 py-4 sm:flex-row sm:items-center sm:justify-between dark:border-gray-800">
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                Showing {startIndex + 1}–{startIndex + currentAssets?.length} of{" "}
+                {currentAssets?.length}
+              </p>
+
+              <div className="flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  disabled={safePage <= 1}
+                  onClick={() => setCurrentPage((page) => page - 1)}
+                  className="flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+                >
+                  <ChevronLeft size={16} />
+                  Previous
+                </button>
+
+                <span className="px-2 text-sm text-gray-600 dark:text-gray-300">
+                  {safePage} / {Math.max(totalPages, 1)}
+                </span>
+
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => setCurrentPage((page) => page + 1)}
+                  className="flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
+                >
+                  Next
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+            </div>
           </div>
         ) : (
           <p className="mt-4 text-gray-500">
