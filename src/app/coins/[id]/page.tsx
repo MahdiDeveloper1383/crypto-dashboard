@@ -23,9 +23,9 @@ export default function Coin({ params }: { params: Promise<{ id: string }> }) {
   const [isWatchlisted, setIsWatchlisted] = useState(false);
 
   React.useEffect(() => {
-    if (user && coin) {
-      setIsWatchlisted(user.watchlist?.includes(coin.id) ?? false);
-    }
+    setIsWatchlisted(
+      user && coin ? (user.watchlist?.includes(coin.id) ?? false) : false,
+    );
   }, [user, coin]);
   const chart_coin = coin?.id ? [coin.id] : [];
   const { data: chart } = UseChart(chart_coin, { enabled: !!coin?.id });
@@ -35,22 +35,46 @@ export default function Coin({ params }: { params: Promise<{ id: string }> }) {
   const symbol = getCurrencySymbol(currency);
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error loading data</div>;
-  async function Addcoinwatchlist(coin: ICoin | undefined) {
+  async function handleWatchlist(coin: ICoin | undefined) {
     if (!coin) return;
+
     if (!user) {
       router.push("/login");
       return;
     }
-    const response = await fetch("/api/users/watchlist", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ coinId: coin.id }),
-    });
-    if (!response.ok) {
-      console.error("Failed to add coin to watchlist");
-      return;
+
+    const isCurrentlyWatchlisted = user.watchlist?.includes(coin.id) ?? false;
+
+    try {
+      const response = await fetch("/api/users/watchlist", {
+        method: isCurrentlyWatchlisted ? "DELETE" : "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ coinId: coin.id }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Watchlist update failed");
+      }
+
+      // Update AuthContext
+      setUser((prev) =>
+        prev
+          ? {
+              ...prev,
+              watchlist: result.watchlist,
+            }
+          : prev,
+      );
+
+      // Update heart state
+      setIsWatchlisted(result.watchlisted);
+    } catch (error) {
+      console.error("Watchlist error:", error);
     }
-    setIsWatchlisted((prev) => !prev);
   }
 
   return (
@@ -102,27 +126,11 @@ export default function Coin({ params }: { params: Promise<{ id: string }> }) {
             <div className="flex justify-start mb-4">
               <button
                 type="button"
-                onClick={() => Addcoinwatchlist(coin)}
-                disabled={!user}
+                onClick={() => handleWatchlist(coin)}
                 aria-label={
                   isWatchlisted ? "Remove from watchlist" : "Add to watchlist"
                 }
-                className="
-    group
-    relative
-    flex
-    h-12
-    w-12
-    items-center
-    justify-center
-    rounded-full
-    cursor-pointer
-    transition-all
-    duration-300
-    hover:bg-red-100
-    active:scale-90
-    disabled:cursor-not-allowed
-  "
+                className="group relative flex h-12 w-12 items-center justify-center rounded-full transition-all duration-300 hover:bg-red-100 active:scale-90"
               >
                 <svg
                   width="30"
