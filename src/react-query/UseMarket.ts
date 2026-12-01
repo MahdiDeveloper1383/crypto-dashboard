@@ -6,7 +6,7 @@ export function UseMarket(currency:string) {
     return useQuery<CoinMarket[]>({
         queryKey: ['coins',currency],
         queryFn: async()=>{
-            const response = await axios.get(`http://localhost:3000/api/crypto/markets?currency=${currency}`)
+            const response = await axios.get(`/api/crypto/markets?currency=${currency}`)
             return JSON.parse(JSON.stringify(response.data))
         }
     })

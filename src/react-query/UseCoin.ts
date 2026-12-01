@@ -7,7 +7,7 @@ export function UseCoin({ coin}: { coin: string ,options?: { enabled?: boolean }
     queryKey: ['coin', coin],
     queryFn: async () => {
       const response = await axios.get(
-        `http://localhost:3000/api/crypto/coin/${coin}`
+        `/api/crypto/coin/${coin}`
       );
       return response.data;
     },
