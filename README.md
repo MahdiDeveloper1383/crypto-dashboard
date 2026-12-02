@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # 🚀 Crypto Dashboard
 
@@ -18,6 +19,9 @@ A cryptocurrency dashboard built with Next.js, React, and TypeScript.
 ![index](./public/screenshots/index.png)
 
 
+=======
+live Demo:https://crypto-dashboard-rust-five.vercel.app/
+>>>>>>> d36069e76332b1d525c740c1a7b0d8f966343d59
 
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
