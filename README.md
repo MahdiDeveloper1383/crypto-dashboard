@@ -1,3 +1,25 @@
+
+# 🚀 Crypto Dashboard
+
+A cryptocurrency dashboard built with Next.js, React, and TypeScript.
+
+## 📸 Screenshots
+
+### Dashboard Overview
+![Dashboard Overview](./public/screenshots/overview.png)
+
+### Portfolio
+![Portfolio](./public/screenshots/portfolio.png)
+
+### Transactions
+![Transactions](./public/screenshots/transactions.png)
+
+### Watchlist
+![index](./public/screenshots/index.png)
+
+
+
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
