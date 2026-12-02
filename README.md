@@ -19,7 +19,6 @@ A cryptocurrency dashboard built with Next.js, React, and TypeScript.
 ![index](./public/screenshots/index.png)
 
 
-=======
 live Demo:https://crypto-dashboard-rust-five.vercel.app/
 
 
