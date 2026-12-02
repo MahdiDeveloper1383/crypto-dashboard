@@ -1,8 +1,10 @@
-<<<<<<< HEAD
-
 # 🚀 Crypto Dashboard
 
-A cryptocurrency dashboard built with Next.js, React, and TypeScript.
+A modern cryptocurrency dashboard built with **Next.js 15, React, and TypeScript**, featuring real-time market data, portfolio tracking, interactive charts, and simulated trading operations.
+
+🌐 **Live Demo:** [Crypto Dashboard](https://crypto-dashboard-rust-five.vercel.app/)
+
+---
 
 ## 📸 Screenshots
 
@@ -16,45 +18,118 @@ A cryptocurrency dashboard built with Next.js, React, and TypeScript.
 ![Transactions](./public/screenshots/transactions.png)
 
 ### Watchlist
-![index](./public/screenshots/index.png)
+![Watchlist](./public/screenshots/index.png)
 
+---
 
-live Demo:https://crypto-dashboard-rust-five.vercel.app/
+## ✨ Features
 
+- **Authentication:** User registration and login with JWT authentication.
+- **Protected Routes:** Secure dashboard pages using authentication middleware.
+- **Market Overview:** Real-time cryptocurrency prices and market information.
+- **Watchlist:** Add and manage favorite cryptocurrencies.
+- **Portfolio Management:** Track cryptocurrency holdings, invested amounts, and portfolio performance.
+- **Interactive Charts:** Visualize portfolio data and market information using Recharts.
+- **Simulated Trading:** Buy and sell cryptocurrencies using virtual funds.
+- **Simulated Deposits & Withdrawals:** Manage a virtual USD balance.
+- **Transaction History:** Track completed buy and sell operations.
+- **Responsive Design:** Optimized dashboard experience across different screen sizes.
+- **Dark & Light Mode:** Switch between different interface themes.
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+---
 
-## Getting Started
+## 🛠 Tech Stack
 
-First, run the development server:
+| Technology | Purpose |
+|---|---|
+| Next.js 15 | Application framework |
+| React | UI development |
+| TypeScript | Type safety |
+| React Hooks | Component logic and state handling |
+| Tailwind CSS | Styling |
+| TanStack React Query | Server state management |
+| Zustand | Client state management |
+| Axios | HTTP requests |
+| Recharts | Data visualization |
+| JWT | Authentication |
+| MockAPI | User data and application data management |
+| CoinGecko API | Cryptocurrency market data |
+
+---
+
+## 🔌 APIs & Data
+
+This project integrates two main data sources:
+
+- **CoinGecko API:** Provides cryptocurrency market data and current prices.
+- **MockAPI:** Used as a mock backend for storing and managing user information, balances, watchlists, and transaction data.
+
+> **Note:** Deposits, withdrawals, buying, and selling are simulated operations. This project does not process real payments or execute actual cryptocurrency trades.
+
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm, yarn, pnpm, or bun
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate to the project directory:
+
+```bash
+cd crypto-dashboard
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env.local` file in the root directory and configure the required environment variables:
+
+```env
+NEXT_PUBLIC_API_URL=YOUR_MOCKAPI_URL
+```
+
+Add any other environment variables required by your authentication and email API routes. Never commit secret keys or credentials to GitHub.
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Deployment
 
-## Learn More
+The application is deployed on **Vercel**.
 
-To learn more about Next.js, take a look at the following resources:
+[View Live Demo](https://crypto-dashboard-rust-five.vercel.app/)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 👨‍💻 Developer
 
-## Deploy on Vercel
+**Mahdi Mohammadnezhad**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Frontend Developer
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- GitHub: [MahdiDeveloper1383](https://github.com/MahdiDeveloper1383)
+- LinkedIn: [Mahdi Mohammadnezhad](https://www.linkedin.com/in/mahdi-mohamad-nejad-3013a5351/)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository and share your feedback!
