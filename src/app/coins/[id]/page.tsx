@@ -271,92 +271,116 @@ export default function Coin({ params }: { params: Promise<{ id: string }> }) {
                 </div>
               </div>
             </div>
-            <div className="w-full bg-white dark:bg-gray-900 rounded-2xl shadow-lg p-6 flex flex-col gap-5 transition-transform hover:scale-[1.02] duration-300">
-              <h4 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 text-center pb-2">
+            <div className="w-full min-w-0 bg-white dark:bg-gray-900 rounded-2xl shadow-lg p-3 sm:p-5 lg:p-6 flex flex-col gap-5 transition-transform duration-300 hover:scale-[1.01]">
+              {/* Title */}
+              <h4 className="text-xl sm:text-2xl font-semibold text-gray-800 dark:text-gray-100 text-center pb-2">
                 Market Overview
               </h4>
 
-              <table className="w-full border-separate border-spacing-y-2">
-                <thead>
-                  <tr className="bg-gradient-to-r from-indigo-400 to-blue-500 text-white">
-                    <th className="px-4 py-2 rounded-l-lg text-center font-medium">
-                      Market Rank
-                    </th>
-                    <th className="px-4 py-2  text-center font-medium">
-                      Price
-                    </th>
-                    <th className="px-4 py-2 text-center font-medium">
-                      Market Cap
-                    </th>
-                    <th className="px-4 py-2  text-center font-medium">
-                      24h Volume
-                    </th>
-                    <th className="px-4 py-2 text-center font-medium">
-                      24h Price Change
-                    </th>
-                    <th className="px-4 py-2 rounded-r-lg text-center font-medium">
-                      FDV
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr className="bg-gray-50 dark:bg-gray-800">
-                    <td className="px-4 py-3 text-center text-gray-900 dark:text-gray-100">
-                      #{coin?.market_data.market_cap_rank.toLocaleString()}
-                    </td>
-                    <td className="px-4 py-3 text-center text-gray-900 dark:text-gray-100">
-                      {symbol}
-                      {coin?.market_data.current_price[
-                        currency
-                      ]?.toLocaleString()}
-                    </td>
-                    <td className="px-4 py-3 text-center text-gray-900 dark:text-gray-100">
-                      {symbol}
-                      {coin?.market_data.market_cap[currency]?.toLocaleString()}
-                    </td>
-                    <td className="px-4 py-3 text-center text-gray-900 dark:text-gray-100">
-                      {symbol}
-                      {coin?.market_data.total_volume[
-                        currency
-                      ]?.toLocaleString()}
-                    </td>
-                    <td className="px-4 py-3 text-center text-gray-900 dark:text-gray-100">
-                      %
-                      {coin?.market_data.price_change_percentage_24h.toFixed(2)}
-                    </td>
-                    <td className="px-4 py-3 text-center text-gray-900 dark:text-gray-100">
-                      {symbol}
-                      {coin?.market_data.fully_diluted_valuation[
-                        currency
-                      ].toLocaleString()}
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-              <div className="grid grid-cols-3 gap-3 text-sm text-gray-700 dark:text-gray-300 mt-3">
-                <div className="bg-gray-100 dark:bg-gray-800 p-3 rounded-xl flex flex-col items-center justify-center">
+              {/* Market Table */}
+              <div className="w-full min-w-0 overflow-x-auto">
+                <table className="w-full min-w-[850px] border-separate border-spacing-y-2 text-sm sm:text-base">
+                  <thead>
+                    <tr className="bg-gradient-to-r from-indigo-400 to-blue-500 text-white">
+                      <th className="px-3 sm:px-4 py-3 rounded-l-lg text-center font-medium whitespace-nowrap">
+                        Market Rank
+                      </th>
+                      <th className="px-3 sm:px-4 py-3 text-center font-medium whitespace-nowrap">
+                        Price
+                      </th>
+                      <th className="px-3 sm:px-4 py-3 text-center font-medium whitespace-nowrap">
+                        Market Cap
+                      </th>
+                      <th className="px-3 sm:px-4 py-3 text-center font-medium whitespace-nowrap">
+                        24h Volume
+                      </th>
+                      <th className="px-3 sm:px-4 py-3 text-center font-medium whitespace-nowrap">
+                        24h Price Change
+                      </th>
+                      <th className="px-3 sm:px-4 py-3 rounded-r-lg text-center font-medium whitespace-nowrap">
+                        FDV
+                      </th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr className="bg-gray-50 dark:bg-gray-800">
+                      <td className="px-3 sm:px-4 py-3 text-center text-gray-900 dark:text-gray-100 whitespace-nowrap">
+                        #{coin?.market_data.market_cap_rank.toLocaleString()}
+                      </td>
+
+                      <td className="px-3 sm:px-4 py-3 text-center text-gray-900 dark:text-gray-100 whitespace-nowrap">
+                        {symbol}
+                        {coin?.market_data.current_price[
+                          currency
+                        ]?.toLocaleString()}
+                      </td>
+
+                      <td className="px-3 sm:px-4 py-3 text-center text-gray-900 dark:text-gray-100 whitespace-nowrap">
+                        {symbol}
+                        {coin?.market_data.market_cap[
+                          currency
+                        ]?.toLocaleString()}
+                      </td>
+
+                      <td className="px-3 sm:px-4 py-3 text-center text-gray-900 dark:text-gray-100 whitespace-nowrap">
+                        {symbol}
+                        {coin?.market_data.total_volume[
+                          currency
+                        ]?.toLocaleString()}
+                      </td>
+
+                      <td className="px-3 sm:px-4 py-3 text-center text-gray-900 dark:text-gray-100 whitespace-nowrap">
+                        %
+                        {coin?.market_data.price_change_percentage_24h.toFixed(
+                          2,
+                        )}
+                      </td>
+
+                      <td className="px-3 sm:px-4 py-3 text-center text-gray-900 dark:text-gray-100 whitespace-nowrap">
+                        {symbol}
+                        {coin?.market_data.fully_diluted_valuation[
+                          currency
+                        ]?.toLocaleString()}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Price Statistics */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 text-sm text-gray-700 dark:text-gray-300 mt-2">
+                {/* 24h High */}
+                <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-xl flex flex-col items-center justify-center gap-2 min-w-0">
                   <span className="font-semibold text-gray-800 dark:text-gray-100">
                     24h High
                   </span>
-                  <span className="text-green-500 font-medium">
+
+                  <span className="text-green-500 font-medium text-center break-words">
                     {symbol}
                     {coin?.market_data.high_24h[currency]?.toLocaleString()}
                   </span>
                 </div>
-                <div className="bg-gray-100 dark:bg-gray-800 p-3 rounded-xl flex flex-col items-center justify-center">
+
+                {/* 24h Low */}
+                <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-xl flex flex-col items-center justify-center gap-2 min-w-0">
                   <span className="font-semibold text-gray-800 dark:text-gray-100">
                     24h Low
                   </span>
-                  <span className="text-red-500 font-medium">
+
+                  <span className="text-red-500 font-medium text-center break-words">
                     {symbol}
                     {coin?.market_data.low_24h[currency]?.toLocaleString()}
                   </span>
                 </div>
-                <div className="bg-gray-100 dark:bg-gray-800 p-3 rounded-xl flex flex-col items-center justify-center">
+
+                {/* ATH */}
+                <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-xl flex flex-col items-center justify-center gap-2 min-w-0 sm:col-span-2 lg:col-span-1">
                   <span className="font-semibold text-gray-800 dark:text-gray-100">
                     All Time High
                   </span>
-                  <span className="text-gray-400 font-medium">
+
+                  <span className="text-gray-500 dark:text-gray-400 font-medium text-center break-words">
                     {symbol}
                     {coin?.market_data.ath[currency]?.toLocaleString()}
                   </span>
